@@ -15,3 +15,6 @@ env/
 # Konfigurasi editor
 .vscode/
 .idea/
+
+.venv/
+.DS_Store

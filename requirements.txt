@@ -1,6 +1,6 @@
-numpy
+ipykernel
 pandas
-openpyxl
+numpy
 scipy
 matplotlib
-jupyter
+openpyxl
