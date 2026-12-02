@@ -1,0 +1,17 @@
+# Sistem operasi
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Python cache dan virtual environment
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Konfigurasi editor
+.vscode/
+.idea/
