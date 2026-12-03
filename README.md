@@ -26,7 +26,7 @@ Repositori ini berisi berkas komputasi untuk Take-Home Case Study Mata Kuliah Te
 
 | Berkas / Direktori | Deskripsi |
 | :--- | :--- |
-| `UAS_Teknik_Optimasi_Kelompok_13.ipynb` | Notebook utama terdiri dari Tahap 1 (Bagian 1A dan 1B) serta Tahap 2 (Bagian 2A). |
+| `UAS_Teknik_Optimasi_Kelompok_13.ipynb` | Notebook utama terdiri dari Tahap 1 (Bagian 1A dan 1B) serta Tahap 2 (Bagian 2A dan 2B). |
 | `data/Dataset_Optimasi_EV.xlsx` | Dataset operasional armada dan deret waktu baterai kendaraan listrik. |
 | `UAS Optimasi 2026.pdf` | Dokumen panduan resmi Take-Home Case Study. |
 | `requirements.txt` | Daftar pustaka Python yang diperlukan untuk menjalankan notebook. |
@@ -40,6 +40,7 @@ Repositori ini berisi berkas komputasi untuk Take-Home Case Study Mata Kuliah Te
 
 ### Tahap 2: Penjadwalan Penggantian dan Mode Pengisian Baterai (ILP)
 - **Bagian 2A (Kondisi Normal pada `Data_4`):** Diselesaikan menggunakan `scipy.optimize.milp` (solver HiGHS) dengan linearisasi Big-M ($M = 100$). Diperoleh total biaya siklus hidup optimal $Z_{2A} = 7.780{,}94$ ribu Rupiah, terdiri atas biaya *Normal Charging* `3.990,28` ribu Rupiah (90 siklus), *Fast Charging* `1.848,89` ribu Rupiah (60 siklus, tepat memenuhi kuota 40%), dan 1 kali penggantian baterai pada siklus ke-75 sebesar `1.941,77` ribu Rupiah. Kapasitas efektif minimum tercatat sebesar `70,12%` pada siklus ke-150.
+- **Bagian 2B (Skenario 4 pada `Data_4`):** Ambang batas aman kapasitas diperketat menjadi `75%` dengan kuota penggantian maksimal `3` kali (diverifikasi melalui solver library `scipy.optimize.milp` dan pencarian manual DFS *branch-and-bound*). Total biaya siklus hidup optimal meningkat menjadi $Z_{2B} = 7.842{,}92$ ribu Rupiah dengan selisih $\Delta Z_2 = +61{,}98$ ribu Rupiah (`+0,797%`), yang terdiri atas selisih biaya penggantian `+2,92` ribu Rupiah dan selisih biaya pengisian `+59,06` ribu Rupiah. Penggantian baterai tetap dilakukan `1` kali (kuota tambahan tidak terpakai) dengan pergeseran dari siklus ke-75 menjadi siklus ke-78 (`1.944,69` ribu Rupiah), pemanfaatan *Fast Charging* berkurang dari `60` menjadi `57` siklus (`38,0%`), dan kapasitas efektif minimum tercatat sebesar `75,03%`.
 
 ## Dependensi dan Cara Menjalankan
 
